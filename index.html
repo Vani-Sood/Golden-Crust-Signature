@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Golden Crust Signature - Artisanal Patisserie</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Garamond:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-lavender: #E6E6FA; /* Soft Lavender */
+      --accent-gold: #FFD700;      /* Gold */
+      --dark-charcoal: #333333;    /* Dark text color */
+      --white: #FFFFFF;
+      --light-bg: #F8F8FF;         /* Light Lavender background */
+    }
+
+    /* Global reset and background */
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Garamond', 'Times New Roman', serif;
+      color: var(--dark-charcoal);
+      background: var(--light-bg);
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Background image layer (site-wide pattern) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/a6c2f98d-f9d4-4084-8a6a-3cc49ca9e02f.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: -2;
+    }
+    /* Soft overlay to improve contrast */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.65);
+      z-index: -1;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 4px solid var(--accent-gold);
+      text-align: center;
+      padding: 1.5rem 1rem;
+      backdrop-filter: saturate(110%);
+    }
+    header h1 {
+      color: var(--dark-charcoal);
+      font-size: 3rem;
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 2px;
+      margin: 0;
+    }
+
+    nav {
+      background: rgba(230,230,250,0.9);
+      text-align: center;
+      padding: 0.8rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(51,51,51,0.06);
+    }
+    nav a {
+      display: inline-block;
+      margin: 0 1.5rem;
+      color: var(--dark-charcoal);
+      font-size: 1.1rem;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav a:hover { color: var(--accent-gold); }
+
+    /* New Cover Section */
+    .cover {
+      position: relative;
+      width: 100%;
+      min-height: 60vh; /* adjusts for mobile */
+      background-image: url("https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/990c1cd3-a38d-4995-9b06-9b8f8dcccd21.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .cover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.25), rgba(0,0,0,0.35));
+    }
+    .cover-inner {
+      position: relative;
+      padding: 4rem 1rem;
+      max-width: 1000px;
+      color: #fff;
+    }
+    .cover-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      letter-spacing: 1px;
+      margin: 0 0 0.75rem;
+    }
+    .cover-subtitle {
+      font-size: clamp(1rem, 2.4vw, 1.25rem);
+      opacity: 0.95;
+      margin: 0 auto 1.25rem;
+      max-width: 740px;
+    }
+    .cover-cta {
+      display: inline-block;
+      background: var(--accent-gold);
+      color: var(--dark-charcoal);
+      padding: 12px 26px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 6px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+    }
+    .cover-cta:hover {
+      background: #e5c100;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.2);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem 4rem;
+      background: rgba(255,255,255,0.78);
+      border-bottom: 1px solid rgba(51,51,51,0.06);
+    }
+    .hero h2 {
+      font-size: 2.2rem;
+      font-family: 'Playfair Display', serif;
+      color: var(--dark-charcoal);
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 650px;
+      margin: auto;
+      margin-bottom: 2rem;
+    }
+    .cta-button {
+      background: var(--accent-gold);
+      color: var(--dark-charcoal);
+      padding: 12px 25px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .cta-button:hover { background-color: #e5c100; }
+
+    section {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      border: 1px solid rgba(51,51,51,0.06);
+    }
+    section h3 {
+      text-align: center;
+      font-size: 2.2rem;
+      font-family: 'Playfair Display', serif;
+      color: var(--dark-charcoal);
+      margin-bottom: 2.5rem;
+      border-bottom: 2px solid var(--primary-lavender);
+      padding-bottom: 10px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    .product-card {
+      background: var(--light-bg);
+      border-radius: 12px;
+      text-align: center;
+      padding: 1.5rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid rgba(51,51,51,0.06);
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 26px rgba(0,0,0,0.08);
+    }
+    .product-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      background: #fff;
+    }
+    .product-card h4 {
+      color: var(--dark-charcoal);
+      font-size: 1.4rem;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 0.5rem;
+    }
+    .product-card p {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      min-height: 50px;
+    }
+    .product-card span {
+      font-weight: bold;
+      color: var(--dark-charcoal);
+      background: var(--accent-gold);
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    footer {
+      background: rgba(51,51,51,0.98);
+      color: var(--white);
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 3rem;
+    }
+
+    /* Small-screen tweaks */
+    @media (max-width: 600px) {
+      .cover-inner { padding: 3rem 1rem; }
+      .hero { padding: 2.5rem 1rem 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Golden Crust Signature</h1>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#bestsellers">Bestsellers</a>
+    <a href="#specialty">Specialty Cakes</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- New Cover Section -->
+  <section class="cover" aria-label="Featured cakes cover">
+    <div class="cover-inner">
+      <h2 class="cover-title">Celebrations, Elevated</h2>
+      <p class="cover-subtitle">An elegant collection of handcrafted cakes and confections, made with the finest ingredients and refined artistry.</p>
+      <a class="cover-cta" href="#bestsellers">Browse Cakes</a>
+    </div>
+  </section>
+
+  <div class="hero" id="home">
+    <h2>Handcrafted Elegance, Unforgettable Taste</h2>
+    <p>Welcome to The Golden Crust, where classic baking artistry meets modern elegance. Discover our collection of cakes, pastries, and custom creations, all made with the finest ingredients and a passion for perfection.</p>
+    <a href="#bestsellers" class="cta-button">Explore Our Collection</a>
+  </div>
+
+  <section id="bestsellers">
+    <h3>Our Bestsellers</h3>
+    <div class="products-grid">
+      <div class="product-card">
+        <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/3cd14850-cfff-4fa3-8fdb-ae3491c9a18f.png" alt="Butterscotch cake slice with praline topping"/>
+        <h4>Butterscotch Delight</h4>
+        <p>A moist vanilla sponge layered with rich butterscotch cream and crunchy pralines.</p>
+        <span>₹550</span>
+      </div>
+      <div class="product-card">
+        <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/07b93521-bf9f-4a5d-a4a2-e896018ae760.png" alt="Creamy Biscoff cheesecake with crunchy crust"/>
+        <h4>Biscoff Cheesecake</h4>
+        <p>A creamy, dreamy baked cheesecake with a crunchy Lotus Biscoff crust.</p>
+        <span>₹850</span>
+      </div>
+      <div class="product-card">
+        <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/084ade25-54d8-4ca9-af02-be020e50e9cc.png" alt="Classic red velvet cake slice with cream cheese frosting"/>
+        <h4>Classic Red Velvet</h4>
+        <p>Velvety, soft sponge with a luxurious cream cheese frosting.</p>
+        <span>₹750</span>
+      </div>
+      <div class="product-card">
+        <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/8ae02f20-e1b7-4ad0-b579-d1b44646c724.png" alt="Fresh fruit gateau topped with seasonal fruits and glaze"/>
+        <h4>Fresh Fruit Gateau</h4>
+        <p>Light sponge topped with seasonal fresh fruits and a delicate glaze.</p>
+        <span>₹700</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="specialty">
+    <h3>Specialty & Custom Cakes</h3>
+    <div class="products-grid">
+      <div class="product-card">
+        <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/a9f8c4b4-c3ae-4e0a-8e67-2d971c459a69.png" alt="Zen garden themed custom cake with serene edible decorations"/>
+        <h4>Zen Garden Cake</h4>
+        <p>A custom-themed cake perfect for wellness lovers, featuring serene, edible decorations.</p>
+        <span>Custom Order</span>
+      </div>
+      <div class="product-card">
+        <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/07b93521-bf9f-4a5d-a4a2-e896018ae760.png" alt="Assorted pastries selection"/>
+        <h4>Pastry Assortment</h4>
+        <p>A beautiful selection of our finest pastries, from flaky croissants to delicate tarts.</p>
+        <span>Varies</span>
+      </div>
+      <div class="product-card">
+        <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/3cd14850-cfff-4fa3-8fdb-ae3491c9a18f.png" alt="Assorted artisanal tea cakes"/>
+        <h4>Artisanal Tea Cakes</h4>
+        <p>Perfectly paired with your favorite brew. Available in lemon, almond, and classic vanilla.</p>
+        <span>₹450</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h3>Get In Touch</h3>
+    <p style="text-align:center; max-width:600px; margin:auto; font-size: 1.1rem;">
+      Have a question or a custom order? We’d love to hear from you. Visit us at our store or send us a message below.
+    </p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Golden Crust Signature . All Rights Reserved.</p>
+  </footer>
+</body>
+</html>
